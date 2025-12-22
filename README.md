@@ -28,6 +28,15 @@ docker run -d \
   -v pb_data:/pb/pb_data \
   --name packetbase \
   ghcr.io/cubetiq/cubis-packetbase:latest
+
+# Run with automatic superuser creation
+docker run -d \
+  -p 8080:8080 \
+  -v pb_data:/pb/pb_data \
+  -e POCKETBASE_ADMIN_EMAIL=admin@example.com \
+  -e POCKETBASE_ADMIN_PASSWORD=your-secure-password \
+  --name packetbase \
+  ghcr.io/cubetiq/cubis-packetbase:latest
 ```
 
 ### Using Docker Compose
@@ -42,6 +51,9 @@ services:
             - pb_data:/pb/pb_data
         environment:
             - PB_VERSION=0.35.0
+            # Optional: Auto-create superuser on first run
+            - POCKETBASE_ADMIN_EMAIL=admin@example.com
+            - POCKETBASE_ADMIN_PASSWORD=your-secure-password
         restart: unless-stopped
 
 volumes:
@@ -66,6 +78,8 @@ docker run -d \
 ### Environment Variables
 
 -   `PB_VERSION`: PocketBase version to download (default: 0.35.0)
+-   `POCKETBASE_ADMIN_EMAIL`: (Optional) Email for initial superuser - auto-created on first run
+-   `POCKETBASE_ADMIN_PASSWORD`: (Optional) Password for initial superuser - auto-created on first run
 
 ### Volume Mounts
 
